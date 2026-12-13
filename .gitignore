@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- This project ---
+# Keep the frontend's helper folder (the Python rule "lib/" above would hide it)
+!frontend/src/lib/
+node_modules/
+.DS_Store
+# Photos people upload on the live site
+backend_folders/static/uploads/*
+!backend_folders/static/uploads/.gitkeep

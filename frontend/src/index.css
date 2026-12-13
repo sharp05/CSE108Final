@@ -1,0 +1,67 @@
+@import 'tailwindcss';
+
+/* Change the site's colors and font here. */
+@theme {
+  --color-ink: #121315;
+  --color-panel: #1c1d20;
+  --color-line: #37393e;
+  --color-paper: #f3f1ec;
+  --color-muted: #a9abaf;
+  --color-tape: #ffc91f;
+  --color-alert: #ff8170;
+
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-ink text-paper font-sans antialiased;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  button:not(:disabled), select, summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-tape);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-tape);
+    color: var(--color-ink);
+  }
+}
+
+/* Tall, narrow poster lettering used for headings */
+@utility poster {
+  font-variation-settings: 'wght' 850, 'wdth' 66;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  word-spacing: 0.06em;
+}
+
+@utility field {
+  @apply bg-panel border-line text-paper placeholder:text-muted w-full rounded-sm border px-3 py-2.5 text-base;
+}
+
+/* Tape measure: yellow band with ruler ticks along the top edge */
+@utility tape {
+  background-color: var(--color-tape);
+  color: var(--color-ink);
+  background-image:
+    repeating-linear-gradient(to right, var(--color-ink) 0 2px, transparent 2px 80px),
+    repeating-linear-gradient(to right, var(--color-ink) 0 1px, transparent 1px 10px);
+  background-size: 100% 16px, 100% 8px;
+  background-repeat: no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
