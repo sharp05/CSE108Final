@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
 // Where the Flask backend runs while you develop (py -m flask --app flask_app run).
-const BACKEND = 'http://127.0.0.1:5000';
+const BACKEND = 'https://jb404.pythonanywhere.com';
 
 const toBackend = { target: BACKEND, changeOrigin: true };
 
@@ -22,7 +22,7 @@ export default defineConfig({
   },
   build: {
     // Flask serves this folder, so the live site is one app on one URL.
-    outDir: '../backend_folders/frontend_build',
+    outDir: './build',
     emptyOutDir: true,
   },
 });
