@@ -93,4 +93,4 @@ To update the live site later, build and push, then run `git pull` in the Python
 
 ## Credits
 
-Animated components from [Animate UI](https://animate-ui.com) and [React Bits](https://reactbits.dev). Photos from [Unsplash](https://unsplash.com).
+Animated components from [Animate UI](https://animate-ui.com) and [React Bits](https://reactbits.dev). Product and closet photos from [Unsplash](https://unsplash.com).
