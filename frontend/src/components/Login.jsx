@@ -6,6 +6,7 @@ import ActionButton from './ActionButton.jsx';
 import { useAuth } from './AuthContext.jsx';
 import FormField from './FormField.jsx';
 import { ErrorMessage } from './StatusMessage.jsx';
+import { Eye, EyeOff } from 'lucide-react';
 
 export default function Login() {
   usePageTitle('Log in');
@@ -17,6 +18,7 @@ export default function Login() {
   } = useForm();
   const { user, login } = useAuth();
   const { state } = useLocation();
+  const [passwordVisible, setPasswordVisible] = useState(false);
 
   // Also runs right after logging in, sending people back to the page they wanted.
   if (user) return <Navigate to={user.role === 'admin' ? '/admin' : (state?.from ?? '/shop')} replace />;
@@ -41,13 +43,29 @@ export default function Login() {
           error={errors.username}
           registration={register('username', { required: 'Enter your username or email.' })}
         />
-        <FormField
-          label="Password"
-          type="password"
-          autoComplete="current-password"
-          error={errors.password}
-          registration={register('password', { required: 'Enter your password.' })}
-        />
+        <div className="password-wrapper">
+          <FormField
+            label="Password"
+            hint="At least 8 characters."
+            type={passwordVisible ? 'text' : 'password'}
+            autoComplete="new-password"
+            className="password-field"
+            error={errors.password}
+            registration={register('password', {
+              required: 'Choose a password.',
+              minLength: { value: 8, message: 'Use at least 8 characters.' },
+              maxLength: { value: 128, message: 'Use 128 characters or fewer.' },
+            })}
+          />
+          <button
+            type="button"
+            onClick={() => setPasswordVisible((prev) => !prev)}
+            aria-label={passwordVisible ? 'Hide Password' : 'Show Password'}
+            className="toggle-password-btn"
+          >
+          {passwordVisible ? <EyeOff size={20} /> : <Eye size={20} />}
+          </button>
+        </div>
         <ErrorMessage>{error}</ErrorMessage>
         <ActionButton type="submit" disabled={isSubmitting}>
           {isSubmitting ? 'Logging in...' : 'Log in'}
