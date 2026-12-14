@@ -1,21 +1,23 @@
 import { useRef } from 'react';
+import { useReducedMotion } from 'motion/react';
 import { Link } from 'react-router-dom';
-import ScrollVelocity from '@/components/react-bits/ScrollVelocity';
+import ScrollExpand from '@/components/react-bits/ScrollExpand';
 import VariableProximity from '@/components/react-bits/VariableProximity';
 import heroPhoto from '@/assets/hero.webp';
 import rackPhoto from '@/assets/rack.webp';
 import { useApi } from '@/hooks/use-api';
 import { usePageTitle } from '@/hooks/use-page-title';
-import { CATEGORIES } from '@/lib/shop';
 import ActionButton from './ActionButton.jsx';
+import FlapBoard from './FlapBoard.jsx';
 import { ProductGrid } from './ProductCard.jsx';
 import { ErrorMessage } from './StatusMessage.jsx';
 
-const HEADLINE = ['Wear it.', 'Sell it.', 'Repeat.'];
+const HEADLINE = ['Loved then.', 'Wanted now.'];
 
 export default function Home() {
   usePageTitle('');
   const heroRef = useRef(null);
+  const reduceMotion = useReducedMotion();
   const { data, error } = useApi('/api/products');
   const newest = data?.products.filter((product) => product.stock > 0).slice(0, 8) ?? [];
 
@@ -30,7 +32,7 @@ export default function Home() {
         />
         <div className="relative mx-auto flex max-w-7xl flex-col items-start gap-8 px-4 pb-14 sm:px-6 md:min-h-[min(84svh,52rem)] md:justify-center md:py-16">
           {/* Letters stretch wider near the cursor (React Bits: VariableProximity) */}
-          <h1 className="-mt-20 text-[clamp(5rem,13.5vw,12.5rem)] leading-[0.86] md:mt-0">
+          <h1 className="-mt-20 text-[min(18.5vw,9rem)] leading-[0.86] md:mt-0 md:text-[min(9vw,7.6rem)]">
             {HEADLINE.map((line) => (
               <span key={line} className="block">
                 <VariableProximity
@@ -40,8 +42,8 @@ export default function Home() {
                   falloff="gaussian"
                   fromFontVariationSettings="'wght' 850, 'wdth' 62"
                   toFontVariationSettings="'wght' 900, 'wdth' 118"
-                  fromColor="#f3f1ec"
-                  toColor="#ffc91f"
+                  fromColor="#efe6d2"
+                  toColor="#ff5a1f"
                 />
               </span>
             ))}
@@ -58,17 +60,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Tape measure that speeds up as you scroll (React Bits: ScrollVelocity) */}
-      <div className="tape overflow-hidden pt-5 pb-2" aria-hidden="true">
-        <ScrollVelocity
-          texts={[`${CATEGORIES.join('   /   ')}   /  `]}
-          velocity={40}
-          numCopies={8}
-          className="poster whitespace-pre"
-          fontSize="2.5rem"
-          scrollerStyle={{ filter: 'none' }}
-        />
-      </div>
+      <FlapBoard />
 
       <section className="mx-auto max-w-7xl px-4 pt-20 sm:px-6">
         <div className="mb-8 flex items-end justify-between gap-4">
@@ -81,24 +73,31 @@ export default function Home() {
         {data && newest.length === 0 && (
           <p className="text-muted">Nothing listed yet. Be the first to sell something.</p>
         )}
-        <ProductGrid products={newest} />
+        <ProductGrid products={newest} animated />
       </section>
 
-      <section className="bg-panel mt-24 grid md:grid-cols-2">
-        <img
+      {/* Photo grows to fill the screen as you scroll (React Bits: ScrollExpand) */}
+      <section className="mt-16">
+        <ScrollExpand
+          useWindowScroll
+          enabled={!reduceMotion}
           src={rackPhoto}
           alt="Jackets and shirts hanging on a clothing rack"
-          loading="lazy"
-          className="h-72 w-full object-cover md:h-full"
-        />
-        <div className="flex flex-col items-start gap-6 px-4 py-14 sm:px-10 md:py-24 lg:px-16">
-          <h2 className="poster text-6xl">Your closet is full of money</h2>
-          <p className="max-w-md text-lg">
+          startWidth={56}
+          startHeight={56}
+          startRadius={4}
+          scrollDistance={reduceMotion ? 0 : 0.9}
+          holdDistance={reduceMotion ? 0 : 0.4}
+          overlayScrim={1}
+          style={{ height: 'auto' }}
+        >
+          <h2 className="poster max-w-3xl text-6xl md:text-8xl">Your closet is full of money</h2>
+          <p className="mt-6 mb-8 max-w-md text-lg">
             Take a photo, set a price, and say what shape it's in. When someone buys it, the sale shows up in your
             closet.
           </p>
           <ActionButton to="/sell">List an item</ActionButton>
-        </div>
+        </ScrollExpand>
       </section>
     </>
   );

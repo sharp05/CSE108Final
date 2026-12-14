@@ -3,9 +3,9 @@ import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { Heart, Menu, ShoppingBag, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { SlidingNumber } from '@/components/animate-ui/primitives/texts/sliding-number';
-import { STORE_NAME } from '@/lib/shop';
 import { useAuth } from './AuthContext.jsx';
 import { useCart } from './CartContext.jsx';
+import Logo from './Logo.jsx';
 
 function getLinks(user) {
   if (user?.role === 'admin') return [['/shop', 'Shop'], ['/admin', 'Admin']];
@@ -60,7 +60,7 @@ export default function Navbar() {
     <header className="bg-ink border-line sticky top-0 z-40 border-b">
       <nav aria-label="Main" className="mx-auto flex h-16 max-w-7xl items-center gap-8 px-4 sm:px-6">
         <Link to="/" onClick={closeMenu} className="poster text-3xl">
-          {STORE_NAME}
+          <Logo />
         </Link>
         <div className="hidden items-center gap-6 md:flex">{links}</div>
         <div className="ml-auto flex items-center gap-5">

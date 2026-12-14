@@ -35,7 +35,7 @@ export default function FavoriteButton({ product, className }) {
   return (
     <div className={cn('size-11', className)}>
       {/* Sparks only when saving, not when removing (React Bits: ClickSpark) */}
-      <ClickSpark sparkColor="#ffc91f" sparkCount={10} sparkRadius={40} disabled={saved || !user}>
+      <ClickSpark sparkColor="#ff5a1f" sparkCount={10} sparkRadius={40} disabled={saved || !user}>
         <Button
           type="button"
           tapScale={0.8}

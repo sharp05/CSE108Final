@@ -1,4 +1,4 @@
-# Offcut
+# Then & Now
 
 A marketplace for buying and selling secondhand streetwear. CSE 108 final project.
 
@@ -61,15 +61,15 @@ If you have a `store.db` from the old backend, delete it and seed again. The pro
 
    ```
    git clone https://github.com/sharp05/CSE108Final.git
-   python3.13 -m venv ~/offcut-venv
-   source ~/offcut-venv/bin/activate
+   python3.13 -m venv ~/then-and-now-venv
+   source ~/then-and-now-venv/bin/activate
    cd ~/CSE108Final/backend_folders
    pip install -r requirements.txt
    python seed_store.py
    python create_admin.py
    ```
 
-3. On the **Web** tab, add a new web app, choose **Manual configuration**, and pick the same Python version. Set the virtualenv to `/home/YOUR_USERNAME/offcut-venv`.
+3. On the **Web** tab, add a new web app, choose **Manual configuration**, and pick the same Python version. Set the virtualenv to `/home/YOUR_USERNAME/then-and-now-venv`.
 
 4. Open the WSGI configuration file linked on that tab and replace everything in it with:
 

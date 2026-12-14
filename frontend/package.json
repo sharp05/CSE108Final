@@ -1,5 +1,5 @@
 {
-  "name": "offcut",
+  "name": "then-and-now",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -12,6 +12,7 @@
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
     "clsx": "^2.1.1",
+    "gsap": "^3.15.1",
     "lucide-react": "^1.91.0",
     "motion": "^12.43.0",
     "radix-ui": "^1.8.4",

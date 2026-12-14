@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import AnimatedContent from '@/components/react-bits/AnimatedContent';
 import { formatPrice } from '@/lib/shop';
 import FavoriteButton from './FavoriteButton.jsx';
 
@@ -18,7 +19,7 @@ export default function ProductCard({ product }) {
         <div className="mt-3 flex items-start justify-between gap-3">
           <div className="min-w-0">
             <h3 className="group-hover:text-tape leading-snug font-bold transition-colors">{product.name}</h3>
-            <p className="text-muted mt-0.5 text-sm">{[product.size, product.condition].filter(Boolean).join(', ')}</p>
+            <p className="text-denim mt-0.5 text-sm">{[product.size, product.condition].filter(Boolean).join(', ')}</p>
           </div>
           <p className="font-bold tabular-nums">{formatPrice(product.price)}</p>
         </div>
@@ -42,12 +43,19 @@ export function ProductPhoto({ product, className = '' }) {
   );
 }
 
-export function ProductGrid({ products }) {
+// `animated` makes each card slide up as you scroll to it (React Bits: AnimatedContent).
+export function ProductGrid({ products, animated = false }) {
   return (
     <div className="grid grid-cols-2 gap-x-4 gap-y-9 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
-      {products.map((product) => (
-        <ProductCard key={product.id} product={product} />
-      ))}
+      {products.map((product, index) =>
+        animated ? (
+          <AnimatedContent key={product.id} distance={70} threshold={0.05} delay={(index % 4) * 0.09}>
+            <ProductCard product={product} />
+          </AnimatedContent>
+        ) : (
+          <ProductCard key={product.id} product={product} />
+        ),
+      )}
     </div>
   );
 }
