@@ -93,4 +93,4 @@ To update the live site later, build and push, then run `git pull` in the Python
 
 ## Credits
 
-Animated components from [Animate UI](https://animate-ui.com) and [React Bits](https://reactbits.dev). Product and closet photos from [Unsplash](https://unsplash.com).
+Animated components from [Animate UI](https://animate-ui.com) and [React Bits](https://reactbits.dev). Home page photo by [Creative KG on Pexels](https://www.pexels.com/photo/fashionable-young-man-in-bold-striped-shirt-35844065/). Product and closet photos from [Unsplash](https://unsplash.com).
