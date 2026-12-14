@@ -15,7 +15,7 @@ export async function api(path, { method = 'GET', body } = {}) {
 
   let response;
   try {
-    response = await fetch(path, { method, headers, body: body && !isFile ? JSON.stringify(body) : body });
+    response = await fetch('https://jb404.pythonanywhere.com' + path, { method, headers, body: body && !isFile ? JSON.stringify(body) : body });
   } catch {
     throw new Error("Can't reach the server. Check your connection and try again.");
   }
