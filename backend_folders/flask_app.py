@@ -1,6 +1,7 @@
 import mimetypes
 from pathlib import Path
 from flask import Flask, jsonify, send_from_directory
+from flask_cors import CORS
 from extensions import db
 from models import User, LoginSession, Product, CartItem
 from auth_backend.auth_routes import auth_bp
@@ -12,12 +13,20 @@ from favorites_backend.favorite_routes import favorites_bp
 
 # `npm run build` in the frontend folder puts the finished React site here.
 FRONTEND_BUILD = Path(__file__).resolve().parent / "frontend_build"
+# The front end is hosted on Render, so browsers need permission to call this API from there.
+FRONTEND_ORIGINS = ["https://thenandnow-ijq3.onrender.com"]
 # Some Windows computers report .js files as plain text, which browsers refuse to run.
 mimetypes.add_type("text/javascript", ".js")
 
 
 def create_app():
     app = Flask(__name__)
+    CORS(
+        app,
+        resources={r"/api/*": {"origins": FRONTEND_ORIGINS}},
+        methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+        allow_headers=["Content-Type", "Authorization"],
+    )
     Path(app.instance_path).mkdir(parents=True, exist_ok=True)
     database_path = Path(app.instance_path) / "store.db"
     app.config["SQLALCHEMY_DATABASE_URI"] = (f"sqlite:///{database_path}")
