@@ -26,9 +26,9 @@ export default function Home() {
       <section ref={heroRef} className="relative isolate overflow-hidden">
         <img
           src={heroPhoto}
-          alt="A person in an oversized black puffer jacket with orange flowers and a blue lining, standing in a city street"
+          alt="A man in sunglasses and an orange and navy striped rugby shirt with jeans, standing in front of large green leaves"
           fetchPriority="high"
-          className="h-[58svh] w-full object-cover object-[50%_14%] md:absolute md:inset-y-0 md:right-0 md:-z-10 md:h-full md:w-[52%]"
+          className="h-[58svh] w-full object-cover object-[50%_30%] md:absolute md:inset-y-0 md:right-0 md:-z-10 md:h-full md:w-[52%]"
         />
         <div className="relative mx-auto flex max-w-7xl flex-col items-start gap-8 px-4 pb-14 sm:px-6 md:min-h-[min(84svh,52rem)] md:justify-center md:py-16">
           {/* Letters stretch wider near the cursor (React Bits: VariableProximity) */}
