@@ -1,5 +1,6 @@
 // The store's name shows up in the navbar, footer, and headings.
-export const STORE_NAME = 'Offcut';
+export const STORE_NAME = 'Then & Now';
+export const STORE_INITIALS = 'T&N';
 
 // Keep CATEGORIES in step with seed_store.py, and CONDITIONS with product_routes.py.
 export const CATEGORIES = ['Tops', 'Hoodies', 'Jackets', 'Pants', 'Shoes', 'Accessories'];

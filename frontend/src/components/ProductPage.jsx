@@ -47,7 +47,7 @@ function ProductDetails({ id }) {
         <div className="flex flex-col items-start md:py-6">
           <h1 className="poster text-6xl lg:text-7xl">{product.name}</h1>
           <div className="mt-6 flex items-center gap-4">
-            <p className="tape rounded-sm px-4 pt-5 pb-2 text-3xl font-extrabold tabular-nums">
+            <p className="bg-tape text-ink rounded-sm px-4 py-2 text-3xl font-extrabold tabular-nums">
               {formatPrice(product.price)}
             </p>
             <FavoriteButton product={product} className="border-line hover:border-paper size-12 rounded-sm border" />
@@ -56,7 +56,7 @@ function ProductDetails({ id }) {
             {facts.map(([name, value]) => (
               <div key={name}>
                 <dt className="text-muted text-sm">{name}</dt>
-                <dd className="text-lg font-bold">{value}</dd>
+                <dd className="text-denim text-lg font-bold">{value}</dd>
               </div>
             ))}
           </dl>
@@ -116,7 +116,7 @@ function BuyButton({ product }) {
 
   return (
     <div className="mt-8 w-full max-w-sm">
-      <ClickSpark sparkColor="#ffc91f" sparkCount={10} sparkRadius={40} style={{ height: 'auto' }}>
+      <ClickSpark sparkColor="#ff5a1f" sparkCount={10} sparkRadius={40} style={{ height: 'auto' }}>
         <ActionButton className="w-full text-lg" disabled={busy || product.stock === 0} onClick={onAdd}>
           {product.stock === 0 ? 'Sold out' : 'Add to cart'}
         </ActionButton>

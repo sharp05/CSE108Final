@@ -16,7 +16,7 @@ export default function Orders() {
     <div className="mx-auto max-w-5xl px-4 pt-12 sm:px-6">
       <h1 className="poster mb-10 text-7xl">Orders</h1>
       {state?.newOrderId && (
-        <p role="status" className="tape mb-10 rounded-sm px-5 pt-6 pb-4 text-lg font-bold">
+        <p role="status" className="bg-tape text-ink mb-10 rounded-sm px-5 py-4 text-lg font-bold">
           Order #{state.newOrderId} is placed. You can follow its status here.
         </p>
       )}

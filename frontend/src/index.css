@@ -2,13 +2,14 @@
 
 /* Change the site's colors and font here. */
 @theme {
-  --color-ink: #121315;
-  --color-panel: #1c1d20;
-  --color-line: #37393e;
-  --color-paper: #f3f1ec;
-  --color-muted: #a9abaf;
-  --color-tape: #ffc91f;
-  --color-alert: #ff8170;
+  --color-ink: #14130f;
+  --color-panel: #201e19;
+  --color-line: #3d392f;
+  --color-paper: #efe6d2;
+  --color-muted: #b0a997;
+  --color-tape: #ff5a1f;
+  --color-denim: #8fa3b5;
+  --color-alert: #ff9db0;
 
   --font-sans: 'Archivo Variable', system-ui, sans-serif;
 }
@@ -49,15 +50,17 @@
   @apply bg-panel border-line text-paper placeholder:text-muted w-full rounded-sm border px-3 py-2.5 text-base;
 }
 
-/* Tape measure: yellow band with ruler ticks along the top edge */
-@utility tape {
-  background-color: var(--color-tape);
-  color: var(--color-ink);
+/* Denim band: woven texture with a dashed orange seam along the top and bottom */
+@utility denim {
+  --seam: repeating-linear-gradient(to right, var(--color-tape) 0 13px, transparent 13px 20px);
+  background-color: #6f8aa3;
   background-image:
-    repeating-linear-gradient(to right, var(--color-ink) 0 2px, transparent 2px 80px),
-    repeating-linear-gradient(to right, var(--color-ink) 0 1px, transparent 1px 10px);
-  background-size: 100% 16px, 100% 8px;
-  background-repeat: no-repeat;
+    var(--seam), var(--seam),
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.06) 0 1px, transparent 1px 5px);
+  background-position: 0 9px, 0 calc(100% - 9px), 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
+  background-size: 100% 3px, 100% 3px, auto, auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
